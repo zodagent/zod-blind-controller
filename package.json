@@ -15,6 +15,7 @@
     "play": "bun run examples/play.mjs",
     "pack": "bun run buildScripts/blind/make-pack.mjs",
     "reproduce": "bun run buildScripts/blind/reproduce.mjs",
-    "report": "bun run buildScripts/blind/report.mjs --set final && bun run buildScripts/blind/docs.mjs"
+    "report": "bun run buildScripts/blind/report.mjs --set final && bun run buildScripts/blind/docs.mjs",
+    "charts": "bun run buildScripts/blind/charts.mjs"
   }
 }
