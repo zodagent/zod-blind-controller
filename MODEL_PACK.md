@@ -30,6 +30,8 @@ Raw URL (CORS-enabled, works from a browser; the repository must be public): `ht
 
 Updating is the same steps with the new `latest`; install the new pack only when it is valid and different from the installed one (`version`, `integrity.sha256`), and keep the old one until the new one has passed.
 
+Implementations: **JavaScript, in the Zod PWA** (`github.com/zodagent/zod-pwa`: `src/client/runtime/browser-hub/model-pack.js` with this repository's `pack.js`, off until the person switches it on, shadow only) and the **reference** in this repository (`src/client/runtime/micro/blind/pack.js`). The Zod daemon (Go) has none yet; section 8 is what it needs.
+
 ## 3. The pack
 
 ```jsonc
