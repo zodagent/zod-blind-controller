@@ -1,0 +1,20 @@
+{
+  "name": "zod-blind-controller",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 931-weight controller that learned to run an AI-agent harness like a strategy game, by trial and error alone, with no teacher and no language model. Simulator, lab, evidence and the model pack that Zod runtimes download.",
+  "homepage": "https://github.com/zodagent/zod-blind-controller",
+  "repository": { "type": "git", "url": "git+https://github.com/zodagent/zod-blind-controller.git" },
+  "author": "Ahmed Rana",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "engines": { "bun": ">=1.4.0" },
+  "scripts": {
+    "test": "bun test tests/unit",
+    "play": "bun run examples/play.mjs",
+    "pack": "bun run buildScripts/blind/make-pack.mjs",
+    "reproduce": "bun run buildScripts/blind/reproduce.mjs",
+    "report": "bun run buildScripts/blind/report.mjs --set final && bun run buildScripts/blind/docs.mjs"
+  }
+}

@@ -1,0 +1,32 @@
+# The tests on every push and pull request: the simulator, the contract, the replay fixtures, the adapter and the model pack. No network, no model, nothing paid.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
+  pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+      - run: bun test tests/unit
+      - name: The pack is the one the champion builds (identical bytes)
+        run: |
+          bun run buildScripts/blind/make-pack.mjs
+          git diff --exit-code -- model
