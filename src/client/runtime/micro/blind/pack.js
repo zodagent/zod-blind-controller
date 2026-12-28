@@ -50,8 +50,7 @@ export function protocolSpec(sense) {
 export const protocolHash = (sense) => sha256Hex(JSON.stringify(protocolSpec(sense)))
 
 /** The weights as text, six decimals each, joined by commas: the same bytes in any language ("-0.000000" is written "0.000000"). What `integrity.sha256` is the hash of. */
-export const canonicalWeights = (w) =>
-  Array.from(w, (v) => v.toFixed(6).replace(/^-0\.000000$/, '0.000000')).join(',')
+export const canonicalWeights = (w) => Array.from(w, (v) => v.toFixed(6).replace(/^-0\.000000$/, '0.000000')).join(',')
 export const weightsSha256 = (w) => sha256Hex(canonicalWeights(w))
 
 const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x)
@@ -73,7 +72,8 @@ function checkShape(pack, problems) {
   const bad = (m) => problems.push(m)
   const n = pack.network
   const sense = pack.protocol?.sense
-  if (!isObj(n) || !isObj(n.shape) || !Object.hasOwn(SENSE, sense)) return bad('network or protocol.sense is missing or unknown')
+  if (!isObj(n) || !isObj(n.shape) || !Object.hasOwn(SENSE, sense))
+    return bad('network or protocol.sense is missing or unknown')
   const { inputs, hidden, outputs, stateless } = n.shape
   if (inputs !== inputsOf(sense)) bad(`shape.inputs ${inputs} is not ${inputsOf(sense)} for sense ${sense}`)
   if (outputs !== OUTPUTS) bad(`shape.outputs ${outputs} is not ${OUTPUTS}`)
@@ -81,15 +81,19 @@ function checkShape(pack, problems) {
   if (typeof stateless !== 'boolean') bad('shape.stateless is not a boolean')
   if (problems.length) return
   const vector = paramCount(inputs, hidden, false)
-  if (!isList(n.weights, vector) || vector > MAX_WEIGHTS) bad(`weights is not a list of ${vector} numbers (at most ${MAX_WEIGHTS})`)
-  else if (!n.weights.every((w) => finite(w) && Math.abs(w) <= WEIGHT_LIMIT)) bad('a weight is not a finite number of reasonable size')
-  if (n.trainable !== paramCount(inputs, hidden, stateless)) bad(`trainable is not ${paramCount(inputs, hidden, stateless)}`)
+  if (!isList(n.weights, vector) || vector > MAX_WEIGHTS)
+    bad(`weights is not a list of ${vector} numbers (at most ${MAX_WEIGHTS})`)
+  else if (!n.weights.every((w) => finite(w) && Math.abs(w) <= WEIGHT_LIMIT))
+    bad('a weight is not a finite number of reasonable size')
+  if (n.trainable !== paramCount(inputs, hidden, stateless))
+    bad(`trainable is not ${paramCount(inputs, hidden, stateless)}`)
 }
 
 function checkVectors(pack, problems) {
   const bad = (m) => problems.push(m)
   const v = pack.conformance
-  if (!isList(v) || v.length < 1 || v.length > MAX_VECTORS) return bad(`conformance is not a list of 1..${MAX_VECTORS} vectors`)
+  if (!isList(v) || v.length < 1 || v.length > MAX_VECTORS)
+    return bad(`conformance is not a list of 1..${MAX_VECTORS} vectors`)
   const inputs = pack.network?.shape?.inputs
   for (const [i, c] of v.entries()) {
     const ok =
@@ -121,7 +125,9 @@ export async function validatePack(pack) {
     if (problems.length === 0) {
       const sense = pack.protocol.sense
       if (pack.protocol.hash !== (await protocolHash(sense)))
-        problems.push('this runtime reads different inputs or outputs than the pack was trained on (protocol hash differs)')
+        problems.push(
+          'this runtime reads different inputs or outputs than the pack was trained on (protocol hash differs)',
+        )
       if (pack.integrity?.sha256 !== (await weightsSha256(pack.network.weights)))
         problems.push('the weights do not match their hash')
     }
