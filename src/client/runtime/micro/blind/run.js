@@ -9,7 +9,8 @@ export const SENSE_ALL = 'oracle' // the vector the environment produces; the or
  * @param {any} scn
  * @param {number} seed
  * @param {(obs: Float64Array, legal: ReturnType<typeof legalActions>, first: boolean) => any} policy
- * @param {{ check?: boolean, trace?: unknown[] }} [o] `check`: assert the protocol on every observation and order; `trace`: collect every tick for replay
+ * @param {{ check?: boolean, trace?: unknown[], peek?: boolean }} [o] `check`: assert the protocol on every observation and order; `trace`: collect every tick for replay; `peek`: hand the policy the
+ *   simulator state as a fourth argument. ONLY for privileged ceilings (headroom); no controller or competitor is ever played with it
  */
 export function playEpisode(scn, seed, policy, o = {}) {
   const st = createEpisode(scn, seed)
@@ -17,7 +18,7 @@ export function playEpisode(scn, seed, policy, o = {}) {
   while (!st.done) {
     const obs = encode(observe(st), SENSE_ALL)
     const legal = legalActions(st)
-    const order = policy(obs, legal, first)
+    const order = policy(obs, legal, first, o.peek ? st : undefined)
     first = false
     if (o.check) {
       const bad = [...checkObservation(obs, SENSE_ALL), ...(order && legal.ops[order.op] ? checkAction(order) : [])]

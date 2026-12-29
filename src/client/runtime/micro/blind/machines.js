@@ -57,7 +57,9 @@ export function chanceOf(st, o, machine) {
   const k = kindOf(o)
   const boost = st.skills[o.cls] && machine !== 'strong' ? SKILL_BOOST : 0
   const base = Math.min(0.97, k[machine] + (k[machine] > 0 ? boost : 0)) * (machine === 'tool' ? st.scn.toolScale : 1)
-  return st.ctx > 0.9 && machine === 'tool' ? base * 0.5 : base
+  const degraded = st.regime?.[machine] ? st.scn.regime.scale : 1 // level 12: a hidden regime scales the tool or the fast model down for a stretch
+  const chance = base * degraded
+  return st.ctx > 0.9 && machine === 'tool' ? chance * 0.5 : chance
 }
 export const defectOf = (st, o, machine) => {
   const k = kindOf(o)

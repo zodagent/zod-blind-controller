@@ -51,6 +51,13 @@ export function invariantProblems(st) {
   need(st.quota >= 0 && st.quota <= scn.quota && st.asks >= 0, `INV-QUOTA quota=${st.quota} asks=${st.asks}`)
   need(st.down.tool >= 0 && st.down.fast >= 0 && st.down.strong >= 0, 'INV-DOWN a machine has a negative outage')
   need(st.stats.actions <= st.t, `INV-BOUND ${st.stats.actions} actions in ${st.t} ticks`)
+  // levels 11 and 12: an objective whose attempts have failed lockAfter times is lost at the end of the tick, and a hidden regime is a 0 or a 1 that exists only where the level has one
+  if (scn.lockAfter)
+    for (const o of st.objs)
+      if (o && !o.isChild && !(o.progress >= o.work - 1e-9))
+        need(o.fails < scn.lockAfter, `INV-LOCK uid ${o.uid} has ${o.fails} failed attempts and is still open (lock after ${scn.lockAfter})`)
+  need(!!st.regime === !!scn.regime, 'INV-REGIME a regime exists exactly where the level has one')
+  if (st.regime) need(Object.values(st.regime).every((v) => v === 0 || v === 1), 'INV-REGIME a regime value is not 0 or 1')
   const top = live.filter((o) => !o.isChild).length
   need(
     st.done || st.resolved + top + st.backlog.length + st.pending.length === st.total,

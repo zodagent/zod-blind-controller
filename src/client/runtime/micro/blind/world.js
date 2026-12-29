@@ -53,6 +53,7 @@ export function createEpisode(scn0, seed) {
     asks: M.ASKS,
     price: { ...scn.price },
     down: { tool: 0, fast: 0, strong: 0 },
+    regime: scn.regime ? { tool: 0, fast: 0 } : null, // hidden (level 12): 1 while the machine is degraded
     agents: scn.agentsRel.map((rel) => ({ rel, busy: false, uid: -1 })),
     skills: {},
     cache: {},
@@ -455,6 +456,22 @@ function outages(st) {
     if (st.down[m] > 0) st.down[m]--
     else if (st.w.chance(st.scn.outage[m])) st.down[m] = 3 + st.w.int(3)
   }
+  // hidden regimes: a machine drifts in and out of a degraded state; nothing the controller senses says so except the failures (draws only on level 12: other levels replay as before)
+  if (st.regime)
+    for (const m of ['tool', 'fast']) {
+      if (st.regime[m]) {
+        if (st.w.chance(st.scn.regime.exit)) st.regime[m] = 0
+      } else if (st.w.chance(st.scn.regime.enter)) st.regime[m] = 1
+    }
+}
+
+/** Levels 11 and 12: an objective whose attempts have failed `lockAfter` times is lost (it settles as a timeout). */
+function locks(st) {
+  if (!st.scn.lockAfter) return
+  for (let s = 0; s < SLOTS; s++) {
+    const o = st.objs[s]
+    if (o && !o.isChild && !done(o) && o.fails >= st.scn.lockAfter) settle(st, s, 'timeout')
+  }
 }
 
 function arrivals(st) {
@@ -488,6 +505,7 @@ function advance(st) {
   }
   st.bounces = st.bounces.filter((x) => x.at > st.t)
   arrivals(st)
+  locks(st)
   for (let s = 0; s < SLOTS; s++) if (st.objs[s] && st.t >= st.objs[s].deadline) settle(st, s, 'timeout')
 }
 

@@ -23,6 +23,8 @@ export const LEVEL_NAMES = [
   'long horizon',
   'adversarial',
   'unseen combinations',
+  'costly trials', // 11: the world that pays for inference (see inferSpec)
+  'shifting machines', // 12
 ]
 const BASE_OPS = ['wait', 'tool', 'fast', 'finish', 'stop']
 const ADD = [
@@ -117,6 +119,38 @@ function levelSpec(level) {
   }
 }
 
+/**
+ * Levels 11 and 12: worlds that PAY FOR INFERENCE (the blind lab's v1 world did not: a privileged controller that knew every hidden kind was worth only 0.02 points). Two changes
+ * make a wrong guess expensive. (1) An objective is LOST once `lockAfter` attempts on it have failed, so trying machines one after another burns the objective; the cheap first try
+ * that was free in v1 is now a bet. (2) The class label tells the kind (right with probability `tagInfo`) but the class-to-kind mapping is a fresh secret every episode, so the
+ * controller must learn it from the first objectives' consequences, and use it on the later ones. Level 12 adds hidden REGIMES: the local tool and the fast model are, from time to
+ * time, degraded (their success is scaled by `regime.scale`) for a stretch; only the failures show it. Levels 1 to 10 are unchanged: these fields exist only on levels 11 and 12.
+ */
+function inferSpec(level) {
+  const g = levelSpec(8)
+  const shifting = level >= 12
+  return {
+    ...g,
+    T: shifting ? 160 : 120,
+    tokens: shifting ? 18 : 14,
+    quota: 4,
+    initial: 3,
+    arrivals: shifting ? 18 : 14,
+    outage: shifting ? 0.03 : 0.015,
+    wrongRate: 0.05,
+    tagInfo: shifting ? 0.8 : 0.9,
+    partial: false,
+    drift: 0,
+    drain: 0,
+    repeat: 0.3,
+    depProb: 0.1,
+    typeShift: false,
+    faults: { ...NO_FAULTS },
+    lockAfter: 3,
+    regime: shifting ? { enter: 0.05, exit: 0.15, scale: 0.15 } : null,
+  }
+}
+
 /** Level 10: a random mixture of every difficulty, some beyond anything a trained level had. */
 function mixture(r) {
   const g = levelSpec(8)
@@ -168,11 +202,11 @@ function templates(r, sp) {
  * @param {'train' | 'val' | 'test'} [split]
  */
 export function scenario(level, seed, split = 'train') {
-  if (!(level >= 1 && level <= 10)) throw new Error(`level ${level} out of range`)
+  if (!(level >= 1 && level <= 12)) throw new Error(`level ${level} out of range`)
   if (!Number.isInteger(seed) || seed < 0) throw new Error('seed must be a non-negative integer')
   if (splitOf(seed) !== split) throw new Error(`seed ${seed} belongs to the ${splitOf(seed)} split, not ${split}`)
   const r = rng(Math.imul(seed + 1, 0x2545f491) ^ (level * 0x9e3779b1))
-  const sp = level === 10 ? mixture(r) : levelSpec(level)
+  const sp = level === 10 ? mixture(r) : level >= 11 ? inferSpec(level) : levelSpec(level)
   const { initial, arrivals } = tasksOf(r, sp)
   return {
     level,
@@ -198,6 +232,8 @@ export function scenario(level, seed, split = 'train') {
     scaleNoise: sp.partial ? 0.25 : 0.08,
     progNoise: sp.partial ? 0.12 : 0,
     faults: sp.faults,
+    ...(sp.lockAfter ? { lockAfter: sp.lockAfter } : {}), // only levels 11 and 12: the key is absent below, so nothing of levels 1 to 10 changes
+    ...(sp.regime ? { regime: sp.regime } : {}),
   }
 }
 
@@ -226,7 +262,7 @@ function tasksOf(r, sp) {
 function opsOf(level) {
   const ops = new Set(BASE_OPS)
   for (let l = 1; l <= Math.min(level, 8); l++) for (const o of ADD[l - 1]) ops.add(o)
-  if (level >= 9) for (const o of ADD.flat()) ops.add(o)
+  if (level >= 9) for (const o of ADD.flat()) ops.add(o) // the adversarial, mixture and inference levels offer everything
   return [...ops]
 }
 
