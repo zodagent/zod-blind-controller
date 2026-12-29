@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { args, openLog, revision, sha256 } from '../blind/lib.mjs'
-import { EXPERIMENT3 } from './design.mjs'
+import { EXPERIMENT3, V2_DIR } from './design.mjs'
 
 const a = args()
 const dir = a.dir ?? EXPERIMENT3
@@ -15,7 +15,7 @@ const rec = {
   gatesHash: sha256(readFileSync(join(dir, 'gates.json'), 'utf8')),
   championHash: sel.champion.weightsHash,
   champion: sel.champion.id,
-  referenceHash: sha256(readFileSync(join(dir, 'checkpoints/reference.json'), 'utf8')),
+  referenceHash: sha256(readFileSync(join(V2_DIR, 'checkpoints/reference.json'), 'utf8')), // the v2 hand-written reference: the file evaluate.mjs plays against (v3 trains no reference of its own)
   revision: revision(),
   finalSeeds: 'LEDGER3.final in buildScripts/blind3/design.mjs',
 }

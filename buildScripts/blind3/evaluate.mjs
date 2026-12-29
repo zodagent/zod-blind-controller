@@ -29,6 +29,7 @@ if (set === 'final') {
   const problems = []
   if (pre.gatesHash !== sha256(readFileSync(join(dir, 'gates.json'), 'utf8'))) problems.push('gates.json changed after pre-registration')
   if (pre.championHash !== read(join(dir, 'checkpoints/selected.json')).champion.weightsHash) problems.push('the champion changed after pre-registration')
+  if (pre.referenceHash !== sha256(readFileSync(join(V2_DIR, 'checkpoints/reference.json'), 'utf8'))) problems.push('the reference changed after pre-registration')
   const git = (...x) => Bun.spawnSync(['git', '-C', ROOT, ...x]).stdout.toString().trim()
   if (git('status', '--porcelain', '--', 'src', 'buildScripts', 'research/blind-controller-v3/gates.json', 'research/blind-controller-v3/reports/preregistration.json', 'research/blind-controller-v3/checkpoints')) problems.push('the code, gates, checkpoints or pre-registration are not committed')
   if (problems.length) throw new Error(`refusing to run the final evaluation: ${problems.join('; ')}`)
