@@ -1,0 +1,21 @@
+
+final evaluation, 400 scenarios per level, champion S-hist-16K-v3-s107 (15949 weights)
+level          new  v2-champion  v1-champion    reference       random
+3            0.853        0.818        0.856        0.832        0.155
+4            0.614        0.576        0.598        0.624        0.033
+5            0.656        0.690        0.641        0.681        0.067
+6            0.636        0.677        0.631        0.640        0.112
+7            0.600        0.657        0.592        0.603        0.079
+8            0.533        0.593        0.539        0.463        0.051
+9            0.511        0.552        0.529        0.443        0.042
+10           0.464        0.511        0.462        0.410        0.035
+11           0.657        0.679        0.660        0.651        0.210
+12           0.673        0.685        0.624        0.655        0.188
+PASS  H1_size_bounded
+FAIL  H2_stronger_than_v2_champion  mean -0.024 [-0.028, -0.020]
+PASS  H3_repairs_the_early_levels
+PASS  H4_beats_the_reference  mean +0.037 [+0.031, +0.043]
+PASS  H5_engineering_contract
+PASS  H6_independence
+PASS  H7_reproducible
+PASS  H8_latency  53.7 us
