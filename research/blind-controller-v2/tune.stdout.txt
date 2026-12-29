@@ -1,0 +1,8 @@
+tuned in 581296 episodes; reference tuned 0.660
+  tuned          0.660
+  efficient      0.584
+  conservative   0.581
+  delegator      0.580
+  aggressive     0.442
+  greedy         0.437
+  random         0.120

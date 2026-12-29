@@ -1,0 +1,19 @@
+{
+ "opts": {
+  "escalateAfter": 2,
+  "stopAfter": 1,
+  "clsMin": 0.01730323804076761,
+  "useFast": true,
+  "verify": "always",
+  "ctxLimit": 0.5691288064816035,
+  "agentFirst": 0.3,
+  "ask": false,
+  "skill": true,
+  "cache": false,
+  "routine": false,
+  "split": 9,
+  "recover": false
+ },
+ "validation": 0.6595596891336636,
+ "episodes": 579056
+}

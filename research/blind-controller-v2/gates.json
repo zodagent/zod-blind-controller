@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "note": "Pre-registered gates for experiment v2: can a controller of the SAME SIZE as the v1 champion be stronger when the world pays for inference? Written while the training matrix was running and before any v2-trained controller had been evaluated on anything; frozen by preregister.mjs (hash recorded, then committed to git) before the final seeds are used. The thresholds are engineering judgement, not tuned to pass. Everything is a simulation: no real language model is called, and nothing here says anything about the real Zod harness.",
+  "baseline": "the v1 champion S-core-evolution-s207 (931 trainable weights, hash 1e0a99692a622cdd), played on the same scenarios",
+  "reference": "the hand-written competitor with the best v2 validation score (checkpoints/reference.json), searched with comparable effort on the v2 validation levels",
+  "G1_same_size": { "maxTrainable": 931, "championMustNotBePrivileged": true },
+  "G2_stronger_where_inference_pays": { "levels": [11, 12], "vs": "v1-champion", "minMeanDifference": 0.02, "lowerBoundAbove": 0 },
+  "G3_no_regression_on_v1_levels": { "levels": [3, 4, 5, 6, 7, 8], "vs": "v1-champion", "lowerBoundAtLeast": -0.015 },
+  "G4_no_regression_unseen": { "levels": [9, 10], "vs": "v1-champion", "lowerBoundAtLeast": -0.03 },
+  "G5_beats_the_hand_written_reference": { "levels": [11, 12], "vs": "reference", "lowerBoundAbove": 0 },
+  "G6_tails": { "levels": [11, 12], "catastropheBelowPoints": -0.1, "maxExtraRateVsV1Champion": 0.01 },
+  "G7_engineering_contract": { "maxViolations": 0, "episodesPerLevel": 60 },
+  "G8_independence": { "maxFindings": 0 },
+  "G9_reproducible": { "retrainMustGiveIdenticalWeights": true },
+  "seeds": "LEDGER2.final in buildScripts/blind2/design.mjs (base 400000, 400 scenarios per level), run once",
+  "levels": { "v1": [3, 4, 5, 6, 7, 8], "unseen": [9, 10], "new": [11, 12] }
+}
