@@ -1,0 +1,10 @@
+{
+ "champion": "S-core-v2-s207",
+ "command": "bun run buildScripts/blind2/train-run.mjs --variant S-core --seed 207 --scale 1",
+ "originalHash": "85000a54867ebffa",
+ "retrainedHash": "85000a54867ebffa",
+ "identical": true,
+ "exitCode": 0,
+ "seconds": 507,
+ "sourceHashThen": "7611befd65f8f560"
+}

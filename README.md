@@ -113,6 +113,10 @@ What the numbers mean, in order of importance:
 
 Details and every number: [EXPERIMENT_NOTES.md](research/blind-controller/EXPERIMENT_NOTES.md) (the 15 research questions answered as measured / reading / unknown) and [RESULTS.md](research/blind-controller/RESULTS.md).
 
+### Experiment v2 (branch `world-v2`): same size, stronger
+
+A second experiment asked whether a controller of the same size (931 weights) could be made stronger in a world that pays for inference (new levels 11 and 12). Pre-registered, one final evaluation on fresh seeds: it beats the v1 champion by +0.038 [+0.032, +0.044] on the new levels and +0.039 on the unseen levels 9 and 10, matches or beats it overall (+0.024 on the v1 levels), **but is worse on levels 3 and 4**, and the tail gate turned out to be vacuous. Still a simulation, still shadow-only. Numbers, limits and the failures: [`research/blind-controller-v2/EXPERIMENT_NOTES.md`](research/blind-controller-v2/EXPERIMENT_NOTES.md).
+
 ## How it was trained
 
 An **evolution strategy** with mirrored sampling: 64 candidates per generation, each playing the same 24 scenarios, rank-shaped fitness (points ÷ points available), σ = 0.08, from random weights, in four curriculum stages over the eight trainable levels (60 + 90 + 120 + 180 = 450 generations, 691,200 episodes per run). Levels 9 and 10 are never trained on. **45 runs** (nine variants × several seeds: stateless and recurrent, four sensory sets, three sizes, curriculum and flat) took about 20 process-hours. The champion is the best non-privileged candidate at the 1,000-weight budget on validation scenarios (rule written before the runs), then frozen, pre-registered and evaluated once.

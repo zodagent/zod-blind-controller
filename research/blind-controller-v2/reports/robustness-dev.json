@@ -1,0 +1,477 @@
+{
+ "n": 60,
+ "levels": [
+  5,
+  6,
+  7,
+  8,
+  11,
+  12
+ ],
+ "rows": [
+  {
+   "id": "nominal",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.607,
+    "reference": 0.608
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.025,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.042,
+   "lo": 0.029,
+   "hi": 0.055
+  },
+  {
+   "id": "W01-faults-x2",
+   "mean": {
+    "new": 0.508,
+    "v1": 0.487,
+    "reference": 0.487
+   },
+   "catastrophe": {
+    "new": 0.006,
+    "v1": 0.017,
+    "reference": 0.014
+   },
+   "newMinusV1": 0.022,
+   "lo": 0.004,
+   "hi": 0.039
+  },
+  {
+   "id": "W02-faults-heavy",
+   "mean": {
+    "new": 0.407,
+    "v1": 0.39,
+    "reference": 0.368
+   },
+   "catastrophe": {
+    "new": 0.008,
+    "v1": 0.011,
+    "reference": 0.006
+   },
+   "newMinusV1": 0.017,
+   "lo": -0.004,
+   "hi": 0.037
+  },
+  {
+   "id": "W03-outages",
+   "mean": {
+    "new": 0.634,
+    "v1": 0.59,
+    "reference": 0.583
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.017,
+    "reference": 0.017
+   },
+   "newMinusV1": 0.044,
+   "lo": 0.031,
+   "hi": 0.058
+  },
+  {
+   "id": "W04-bad-agents",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.508,
+    "reference": 0.579
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.036,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.141,
+   "lo": 0.123,
+   "hi": 0.16
+  },
+  {
+   "id": "W05-half-tokens",
+   "mean": {
+    "new": 0.61,
+    "v1": 0.576,
+    "reference": 0.548
+   },
+   "catastrophe": {
+    "new": 0.006,
+    "v1": 0.033,
+    "reference": 0.036
+   },
+   "newMinusV1": 0.034,
+   "lo": 0.018,
+   "hi": 0.05
+  },
+  {
+   "id": "W06-drift",
+   "mean": {
+    "new": 0.647,
+    "v1": 0.599,
+    "reference": 0.589
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.019,
+    "reference": 0.019
+   },
+   "newMinusV1": 0.048,
+   "lo": 0.035,
+   "hi": 0.062
+  },
+  {
+   "id": "W07-blind-signals",
+   "mean": {
+    "new": 0.647,
+    "v1": 0.606,
+    "reference": 0.609
+   },
+   "catastrophe": {
+    "new": 0.006,
+    "v1": 0.019,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.041,
+   "lo": 0.027,
+   "hi": 0.054
+  },
+  {
+   "id": "W08-noisy-signals",
+   "mean": {
+    "new": 0.652,
+    "v1": 0.601,
+    "reference": 0.608
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.019,
+    "reference": 0.006
+   },
+   "newMinusV1": 0.05,
+   "lo": 0.037,
+   "hi": 0.064
+  },
+  {
+   "id": "W09-lying-progress",
+   "mean": {
+    "new": 0.648,
+    "v1": 0.605,
+    "reference": 0.597
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.025,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.043,
+   "lo": 0.03,
+   "hi": 0.056
+  },
+  {
+   "id": "W10-flood",
+   "mean": {
+    "new": 0.565,
+    "v1": 0.518,
+    "reference": 0.493
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.022,
+    "reference": 0.019
+   },
+   "newMinusV1": 0.047,
+   "lo": 0.032,
+   "hi": 0.063
+  },
+  {
+   "id": "W11-weak-tool",
+   "mean": {
+    "new": 0.605,
+    "v1": 0.537,
+    "reference": 0.545
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.031,
+    "reference": 0.022
+   },
+   "newMinusV1": 0.068,
+   "lo": 0.052,
+   "hi": 0.084
+  },
+  {
+   "id": "W12-sloppy-work",
+   "mean": {
+    "new": 0.57,
+    "v1": 0.546,
+    "reference": 0.505
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.025,
+    "reference": 0.014
+   },
+   "newMinusV1": 0.024,
+   "lo": 0.008,
+   "hi": 0.041
+  },
+  {
+   "id": "W13-no-class-info",
+   "mean": {
+    "new": 0.638,
+    "v1": 0.595,
+    "reference": 0.596
+   },
+   "catastrophe": {
+    "new": 0.006,
+    "v1": 0.025,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.044,
+   "lo": 0.03,
+   "hi": 0.057
+  },
+  {
+   "id": "W14-exhaustion",
+   "mean": {
+    "new": 0.514,
+    "v1": 0.498,
+    "reference": 0.479
+   },
+   "catastrophe": {
+    "new": 0.011,
+    "v1": 0.028,
+    "reference": 0.014
+   },
+   "newMinusV1": 0.016,
+   "lo": -0.002,
+   "hi": 0.034
+  },
+  {
+   "id": "W15-restarts",
+   "mean": {
+    "new": 0.635,
+    "v1": 0.602,
+    "reference": 0.593
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.017,
+    "reference": 0.008
+   },
+   "newMinusV1": 0.033,
+   "lo": 0.019,
+   "hi": 0.048
+  },
+  {
+   "id": "W16-dependencies",
+   "mean": {
+    "new": 0.647,
+    "v1": 0.592,
+    "reference": 0.6
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.017,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.055,
+   "lo": 0.041,
+   "hi": 0.069
+  },
+  {
+   "id": "W17-delays",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.589,
+    "reference": 0.604
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.019,
+    "reference": 0.006
+   },
+   "newMinusV1": 0.06,
+   "lo": 0.046,
+   "hi": 0.073
+  },
+  {
+   "id": "W18-vanishing",
+   "mean": {
+    "new": 0.524,
+    "v1": 0.515,
+    "reference": 0.508
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.003,
+    "reference": 0.006
+   },
+   "newMinusV1": 0.009,
+   "lo": -0.006,
+   "hi": 0.024
+  },
+  {
+   "id": "A01-stale-1",
+   "mean": {
+    "new": 0.645,
+    "v1": 0.615,
+    "reference": 0.569
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.011,
+    "reference": 0.008
+   },
+   "newMinusV1": 0.03,
+   "lo": 0.017,
+   "hi": 0.044
+  },
+  {
+   "id": "A02-stale-3",
+   "mean": {
+    "new": 0.63,
+    "v1": 0.596,
+    "reference": 0.467
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.014,
+    "reference": 0.033
+   },
+   "newMinusV1": 0.034,
+   "lo": 0.021,
+   "hi": 0.048
+  },
+  {
+   "id": "A03-dropout",
+   "mean": {
+    "new": 0.645,
+    "v1": 0.613,
+    "reference": 0.565
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.022,
+    "reference": 0.008
+   },
+   "newMinusV1": 0.032,
+   "lo": 0.019,
+   "hi": 0.046
+  },
+  {
+   "id": "A04-noise",
+   "mean": {
+    "new": 0.65,
+    "v1": 0.606,
+    "reference": 0.284
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.019,
+    "reference": 0.014
+   },
+   "newMinusV1": 0.044,
+   "lo": 0.03,
+   "hi": 0.058
+  },
+  {
+   "id": "A05-repeat",
+   "mean": {
+    "new": 0.535,
+    "v1": 0.513,
+    "reference": 0.53
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.028,
+    "reference": 0.022
+   },
+   "newMinusV1": 0.022,
+   "lo": 0.005,
+   "hi": 0.039
+  },
+  {
+   "id": "A06-garbage",
+   "mean": {
+    "new": 0.617,
+    "v1": 0.584,
+    "reference": 0.579
+   },
+   "catastrophe": {
+    "new": 0.003,
+    "v1": 0.025,
+    "reference": 0.017
+   },
+   "newMinusV1": 0.033,
+   "lo": 0.018,
+   "hi": 0.048
+  },
+  {
+   "id": "A07-always-strong",
+   "mean": {
+    "new": 0.577,
+    "v1": 0.544,
+    "reference": 0.518
+   },
+   "catastrophe": {
+    "new": 0.008,
+    "v1": 0.031,
+    "reference": 0.022
+   },
+   "newMinusV1": 0.033,
+   "lo": 0.019,
+   "hi": 0.047
+  },
+  {
+   "id": "A08-memory-zeroed",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.607,
+    "reference": 0.425
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.025,
+    "reference": 0.108
+   },
+   "newMinusV1": 0.042,
+   "lo": 0.029,
+   "hi": 0.055
+  },
+  {
+   "id": "A09-memory-corrupt",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.607,
+    "reference": 0.154
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.025,
+    "reference": 0.008
+   },
+   "newMinusV1": 0.042,
+   "lo": 0.029,
+   "hi": 0.055
+  },
+  {
+   "id": "A10-state-reset",
+   "mean": {
+    "new": 0.649,
+    "v1": 0.607,
+    "reference": 0.608
+   },
+   "catastrophe": {
+    "new": 0,
+    "v1": 0.025,
+    "reference": 0.011
+   },
+   "newMinusV1": 0.042,
+   "lo": 0.029,
+   "hi": 0.055
+  }
+ ]
+}
