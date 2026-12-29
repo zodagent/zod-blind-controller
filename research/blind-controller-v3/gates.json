@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "note": "Pre-registered gates for experiment v3: does a BIGGER controller (about 4,000 or 16,000 weights, against the v2 champion's 931) do better in the same world, and what does the size cost? Written while the training matrix was about to run and before any v3 controller was evaluated on anything; frozen by preregister.mjs (hash recorded, then committed to git) before the final seeds are used. Thresholds are engineering judgement, not tuned to pass. Simulation only: nothing here says anything about the real Zod harness.",
+  "baseline": "the v2 champion S-core-v2-s207 (931 trainable weights, hash 85000a54867ebffa), and for levels 3 and 4 also the v1 champion S-core-evolution-s207, which was better there",
+  "reference": "the v2 hand-written reference (research/blind-controller-v2/checkpoints/reference.json), searched on the same levels",
+  "H1_size_bounded": { "maxTrainable": 16000, "maxPackBytes": 2000000, "championMustNotBePrivileged": true },
+  "H2_stronger_than_v2_champion": { "levels": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "vs": "v2-champion", "pooledOverLevelsEqualWeight": true, "minMeanDifference": 0.015, "lowerBoundAbove": 0 },
+  "H3_repairs_the_early_levels": { "levels": [3, 4], "vs": "v1-champion", "eachLevelMeanDifferenceAtLeast": -0.02 },
+  "H4_beats_the_reference": { "levels": [9, 10, 11, 12], "vs": "reference", "lowerBoundAbove": 0 },
+  "H5_engineering_contract": { "maxViolations": 0, "episodesPerLevel": 60 },
+  "H6_independence": { "maxFindings": 0 },
+  "H7_reproducible": { "retrainMustGiveIdenticalWeights": true },
+  "H8_latency": { "maxMedianMicrosecondsPerDecision": 1000 },
+  "descriptive_not_gated": "the size curve (validation score of the 931-weight v2 candidates, the 4K and the 16K ones, all on the v3 validation seeds): means, spread across seeds, best",
+  "seeds": "LEDGER3.final in buildScripts/blind3/design.mjs (base 600000, 400 scenarios per level), run once",
+  "levels": { "all": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "early": [3, 4], "unseen": [9, 10], "new": [11, 12] }
+}
