@@ -30,7 +30,7 @@ Raw URL (CORS-enabled, works from a browser; the repository must be public): `ht
 
 Updating is the same steps with the new `latest`; install the new pack only when it is valid and different from the installed one (`version`, `integrity.sha256`), and keep the old one until the new one has passed.
 
-Implementations: **JavaScript, in the Zod PWA** (`github.com/zodagent/zod-pwa`: `src/client/runtime/browser-hub/model-pack.js` with this repository's `pack.js`, off until the person switches it on, shadow only) and the **reference** in this repository (`src/client/runtime/micro/blind/pack.js`). The **Zod daemon (Go)** has one on a local branch of `zod-daemon` (`blind-model-pack`: package `modelpack/`, command `zod-daemon model status | install | remove | auto`), not yet merged; it passes all 24 conformance vectors, and it is where sections 4 and 5 were made precise. Section 8 is what a further runtime needs.
+Implementations: **JavaScript, in the Zod PWA** (`github.com/zodagent/zod-pwa`: `src/client/runtime/browser-hub/model-pack.js` with this repository's `pack.js`, off until the person switches it on, shadow only) and the **reference** in this repository (`src/client/runtime/micro/blind/pack.js`). The **Zod daemon (Go)** has one, merged into `main` of `github.com/zodagent/zod-daemon` (pull request 1, merge `0ea28a5`: package `modelpack/`, command `zod-daemon model status | install | remove | auto`); it is in no released daemon yet (the latest release, 0.8.3, predates it). It passes all 24 conformance vectors, and it is where sections 4 and 5 were made precise. Section 8 is what a further runtime needs.
 
 ## 3. The pack
 
