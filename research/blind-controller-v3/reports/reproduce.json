@@ -1,0 +1,10 @@
+{
+ "champion": "S-hist-16K-v3-s107",
+ "command": "bun run buildScripts/blind3/train-run.mjs --variant S-hist-16K --seed 107 --scale 1",
+ "originalHash": "1bb48f79b83645ac",
+ "retrainedHash": "1bb48f79b83645ac",
+ "identical": true,
+ "exitCode": 0,
+ "seconds": 2524,
+ "sourceHashThen": "7611befd65f8f560"
+}
